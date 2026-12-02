@@ -25,51 +25,50 @@ Tested with Python 3.10–3.13. Dependencies: `numpy`, `scipy`, `networkx`,
 ## 2. Repository layout
 
 ```
-src/
-  env.py                 # graph environments (grid, warehouse, small-world,
-                         #   random-geometric, maze), missions, routes
-  policies.py            # the proposed coordinator (simulate_equilibrium) and
-                         #   prioritized planning (run_pp), plus baselines
-  baselines.py           # PIBT and CBS multi-agent path-finding baselines
-  gnn_predictor.py       # torch-free temporal simplified-graph-convolution predictor
-  t3_experiment.py       # per-round equilibrium gap vs prediction error (Theorem 3)
-  topo_sweep.py          # T3 across topologies and team sizes (N = 4..12)
-  scalability_sweep.py   # scalability to large teams (N up to 100): consistency,
-                         #   runtime, peak memory
-  baseline_compare.py    # proposed coordinator vs PP / PIBT / CBS
-  error_robustness.py    # robustness to biased / AR(1) / heavy-tailed error laws
-  predictor_bench.py     # predictor benchmark (MAE, RMSE, max|e|, R^2) on held-out data
-  predictor_congestion.py# "where does learning help" study (congestion-time target)
-  extra_figs.py          # makespan-by-topology, consistency-robustness frontier,
-                         #   predictor calibration
-  run_gnn_point.py       # operating point of the learned predictor on the certified curve
-  plot_t3.py             # Theorem-3 validation figure
-  schematics.py          # problem and architecture schematics
+env.py                 # graph environments (grid, warehouse, small-world,
+                       #   random-geometric, maze), missions, routes
+policies.py            # the proposed coordinator (simulate_equilibrium) and
+                       #   prioritized planning (run_pp), plus baselines
+baselines.py           # PIBT and CBS multi-agent path-finding baselines
+gnn_predictor.py       # torch-free temporal simplified-graph-convolution predictor
+t3_experiment.py       # per-round equilibrium gap vs prediction error (Theorem 3)
+topo_sweep.py          # T3 across topologies and team sizes (N = 4..12)
+scalability_sweep.py   # scalability to large teams (N up to 100): consistency,
+                       #   runtime, peak memory
+baseline_compare.py    # proposed coordinator vs PP / PIBT / CBS
+error_robustness.py    # robustness to biased / AR(1) / heavy-tailed error laws
+predictor_bench.py     # predictor benchmark (MAE, RMSE, max|e|, R^2) on held-out data
+predictor_congestion.py# "where does learning help" study (congestion-time target)
+extra_figs.py          # makespan-by-topology, consistency-robustness frontier,
+                       #   predictor calibration
+run_gnn_point.py       # operating point of the learned predictor on the certified curve
+plot_t3.py             # Theorem-3 validation figure
+schematics.py          # problem and architecture schematics
 ```
 
 All scripts are self-contained and add their own directory to `sys.path`, so each can be
 run directly:
 
 ```bash
-python src/<script>.py
+python <script>.py
 ```
 
-Figures and JSON result files are written next to the scripts (inside `src/`).
+Figures and JSON result files are written next to the scripts.
 
 ## 3. Reproducing the figures and tables
 
 | Paper artifact | Command | Output |
 |---|---|---|
-| Problem & architecture schematics | `python src/schematics.py` | `fig_problem.png`, `fig_architecture.png` |
-| Theorem-3 validation (ε vs δ_pred) | `python src/plot_t3.py` | `fig_T3_validation.png`, `t3_results.json` |
-| Degradation across topology/scale | `python src/topo_sweep.py` | `fig_topo_curves.png`, `fig_topo_slopes.png`, `topo_results.json` |
-| Makespan by topology & frontier & calibration | `python src/extra_figs.py` | `fig_makespan_topo.png`, `fig_tradeoff.png`, `fig_gnn_calibration.png` |
-| Predictor operating point | `python src/run_gnn_point.py` | `fig_GNN_operating_point.png` |
-| **Scalability to N=100** | `python src/scalability_sweep.py` | `fig_scalability.png`, `fig_scalability_slope.png`, `scalability_results.json` |
-| **MAPF baselines (PP/PIBT/CBS)** | `python src/baseline_compare.py` | `fig_baselines.png`, `baseline_results.json` |
-| **Realistic error laws** | `python src/error_robustness.py` | `fig_error_types.png`, `error_robustness_results.json` |
-| **Predictor benchmark table** | `python src/predictor_bench.py` | `fig_predictor_bench.png`, `predictor_bench_results.json` |
-| "Where learning helps" study | `python src/predictor_congestion.py` | `predictor_congestion_results.json` |
+| Problem & architecture schematics | `python schematics.py` | `fig_problem.png`, `fig_architecture.png` |
+| Theorem-3 validation (ε vs δ_pred) | `python plot_t3.py` | `fig_T3_validation.png`, `t3_results.json` |
+| Degradation across topology/scale | `python topo_sweep.py` | `fig_topo_curves.png`, `fig_topo_slopes.png`, `topo_results.json` |
+| Makespan by topology & frontier & calibration | `python extra_figs.py` | `fig_makespan_topo.png`, `fig_tradeoff.png`, `fig_gnn_calibration.png` |
+| Predictor operating point | `python run_gnn_point.py` | `fig_GNN_operating_point.png` |
+| **Scalability to N=100** | `python scalability_sweep.py` | `fig_scalability.png`, `fig_scalability_slope.png`, `scalability_results.json` |
+| **MAPF baselines (PP/PIBT/CBS)** | `python baseline_compare.py` | `fig_baselines.png`, `baseline_results.json` |
+| **Realistic error laws** | `python error_robustness.py` | `fig_error_types.png`, `error_robustness_results.json` |
+| **Predictor benchmark table** | `python predictor_bench.py` | `fig_predictor_bench.png`, `predictor_bench_results.json` |
+| "Where learning helps" study | `python predictor_congestion.py` | `predictor_congestion_results.json` |
 
 Runtimes (single core): most scripts finish in seconds to a couple of minutes;
 `scalability_sweep.py` (full N up to 100, four topologies) takes roughly 15–20 minutes
